@@ -31,14 +31,14 @@
       "url": "articles/read-charts.html"
     },
     {
-      "slug": "choose-yarn",
-      "title": "鉤針選線指南：材質、手感、顏色一次看懂",
-      "category": "線材與工具",
-      "summary": "每次買線都在猶豫，結果鉤一鉤才發現不對？這篇整理了選線前要先想的事、線材標籤怎麼看，還有常見線材適合做什麼。",
-      "read": 5,
-      "date": "2026-11-20",
-      "cover": "images/articles/choose-yarn/card-01.jpg",
-      "url": "articles/choose-yarn.html"
+      "slug": "christmas-wreath",
+      "title": "新手聖誕花圈：圈環包線、換色、邊緣花樣",
+      "category": "編織技巧",
+      "summary": "一個小物，學會圈環包線、換色和邊緣花樣。從準備材料、底圈包線，到蝴蝶結和吊繩，把製作過程整理成 4 個步驟。",
+      "read": 2,
+      "date": "2026-12-28",
+      "cover": "images/articles/christmas-wreath/card-01.jpg",
+      "url": "articles/christmas-wreath.html"
     }
   ]
 }

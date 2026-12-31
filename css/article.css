@@ -68,3 +68,4 @@
 .ar-body figure{margin-top:26px}
 .ar-body figure img{width:min(100%,420px);border-radius:18px;box-shadow:0 14px 30px rgba(70,80,96,.12)}
 .ar-body figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.ar-body blockquote a{color:var(--blue);border-bottom:1px solid currentColor}

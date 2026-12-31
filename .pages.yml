@@ -14,6 +14,12 @@ media:
     output: images/articles
     categories: [image]
     rename: safe
+  - name: reels
+    label: Reels 封面
+    input: images/reels
+    output: images/reels
+    categories: [image]
+    rename: safe
 
 content:
   # ---------- 作品（data/works.json） ----------
@@ -95,6 +101,45 @@ content:
             label: 放在首頁精選
             description: 首頁最多顯示 6 件，依上面清單的順序。
             type: boolean
+
+  # ---------- 教學短影片（data/reels.json） ----------
+  - name: reels
+    label: 教學短影片
+    type: file
+    path: data/reels.json
+    format: json
+    fields:
+      - name: reels
+        label: Reels 清單
+        description: IG 發布後再新增。網站會自動把日期新的排在前面，首頁顯示最新 4 支。
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title}'
+        fields:
+          - name: title
+            label: 標題
+            type: string
+            required: true
+          - name: summary
+            label: 一句話說明
+            type: string
+          - name: cover
+            label: 封面（直式 9:16）
+            type: image
+            required: true
+            options:
+              media: reels
+          - name: url
+            label: IG Reels 連結
+            description: 在 IG 按「分享 → 複製連結」貼上。沒填連結的不會顯示在網站上。
+            type: string
+          - name: date
+            label: 發布日期
+            type: date
+            options:
+              format: yyyy-MM-dd
 
   # ---------- 編織知識文章（content/articles/*.md） ----------
   - name: articles

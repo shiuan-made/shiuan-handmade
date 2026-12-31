@@ -1,0 +1,25 @@
+{
+  "reels": [
+    {
+      "title": "減針怎麼又凸又漏洞？",
+      "summary": "標準減針和隱形減針差在哪，用短針示範。",
+      "cover": "images/reels/decrease.jpg",
+      "url": "https://www.instagram.com/reel/DhhK9Qnypn3/",
+      "date": "2026-12-28"
+    },
+    {
+      "title": "為什麼你的圓總是不平？",
+      "summary": "翹起來或變波浪，通常是加針數不對。",
+      "cover": "images/reels/flat-circle.jpg",
+      "url": "https://www.instagram.com/reel/DhXW1bGyNld/",
+      "date": "2026-12-25"
+    },
+    {
+      "title": "寬度對了，高度卻不對？",
+      "summary": "手勁不同，線量和尺寸也會跟著不同。",
+      "cover": "images/reels/row-height.jpg",
+      "url": "https://www.instagram.com/reel/DhP1NpoyOqG/",
+      "date": "2026-12-22"
+    }
+  ]
+}

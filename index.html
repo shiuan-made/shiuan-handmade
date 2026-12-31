@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=76">
+<link rel="stylesheet" href="css/site.css?v=77">
 </head>
 <body>
 
@@ -113,7 +113,7 @@
       <header><h3>編織知識</h3><span class="hs-no">03</span></header>
       <p class="hs-meta">筆記 · 持續更新</p>
       <p class="hs-txt">從認識毛線材質、針號換算，到看懂織圖與符號。把我一路踩過的坑，整理成清楚好懂的筆記。</p>
-      <ul><li><a href="articles/us-uk-terms.html">美式 vs 英式術語對照<span>圖解</span></a></li><li><a href="articles/read-charts.html">織圖怎麼看<span>圖解</span></a></li><li><a href="articles/choose-yarn.html">鉤針選線指南<span>線材</span></a></li></ul>
+      <ul><li><a href="articles/us-uk-terms.html">美式 vs 英式術語對照<span>圖解</span></a></li><li><a href="articles/read-charts.html">織圖怎麼看<span>圖解</span></a></li><li><a href="articles/christmas-wreath.html">新手聖誕花圈<span>技巧</span></a></li></ul>
       <a href="articles.html" class="more hs-more">閱讀編織知識 →</a>
       <div class="hs-img"><img class="cover" src="images/works/mini-pouch-2.jpg" alt="手混線小收納包與線團" loading="lazy"></div>
     </article>
@@ -199,6 +199,10 @@
     </div>
     <ul class="news-list" id="latestArticles"></ul>
   </div>
+  <div class="wrap rl" id="reels" hidden>
+    <div class="rl-head"><h3>教學短影片</h3><a class="more" href="https://www.instagram.com/shiuan_made/reels/" target="_blank" rel="noopener">到 Instagram 看更多 ↗</a></div>
+    <div class="rl-row" id="reelsRow"></div>
+  </div>
 </section>
 
 <!-- 課程：籌備中，一句話＋開課通知 -->
@@ -246,8 +250,8 @@
       <p class="sh-lead">填好表單，或直接寫信給我，通常兩個工作天內回覆。</p>
       <ul class="ct-links">
         <li><a href="mailto:sharon1062001@gmail.com">sharon1062001@gmail.com →</a></li>
-        <li><a href="https://www.instagram.com/shiuan20241117/" target="_blank" rel="noopener">Instagram　@shiuan20241117 ↗</a></li>
-        <li><a href="https://www.threads.com/@shiuan20241117" target="_blank" rel="noopener">Threads　@shiuan20241117 ↗</a></li>
+        <li><a href="https://www.instagram.com/shiuan_made/" target="_blank" rel="noopener">Instagram　@shiuan_made ↗</a></li>
+        <li><a href="https://www.threads.com/@shiuan_made" target="_blank" rel="noopener">Threads　@shiuan_made ↗</a></li>
       </ul>
     </div>
     <form class="ct-form rv d1" id="customForm">
@@ -286,7 +290,7 @@
     <div class="ft-top">
       <img src="images/brand/badge-light.png" alt="Shiuan Handmade" class="ft-logo">
       <nav class="ft-nav" aria-label="頁尾選單"><a href="#works">作品</a><a href="#custom">客製訂製</a><a href="#knowledge">編織知識</a><a href="#courses">課程</a><a href="#faq">FAQ</a><a href="#contact">聯絡</a></nav>
-      <nav class="ft-social" aria-label="社群"><a href="https://www.instagram.com/shiuan20241117/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.threads.com/@shiuan20241117" target="_blank" rel="noopener">Threads ↗</a></nav>
+      <nav class="ft-social" aria-label="社群"><a href="https://www.instagram.com/shiuan_made/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.threads.com/@shiuan_made" target="_blank" rel="noopener">Threads ↗</a></nav>
     </div>
     <div class="ft-bottom"><span>© 2026 Shiuan Handmade · Made with Warmth</span><span>部分示範照片來源 Unsplash / Pexels</span></div>
   </div>
@@ -475,6 +479,16 @@ fetch('data/works.json').then(r=>r.json()).then(d=>{
 fetch('data/articles.json').then(r=>r.json()).then(d=>{
   document.getElementById('latestArticles').innerHTML=d.articles.slice(-3).reverse().map(a=>`
     <li><a href="${a.url}"><small>${a.date||''}<span>${a.category}</span></small><b>${a.title}</b><i>→</i></a></li>`).join('');
+}).catch(()=>{});
+
+/* ---------- 教學短影片（資料來源：data/reels.json；沒有 IG 連結的不顯示，首頁放最新 4 支） ---------- */
+fetch('data/reels.json').then(r=>r.json()).then(d=>{
+  const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const list=(d.reels||[]).filter(r=>r&&r.cover&&/^https:\/\//.test(r.url||'')).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).slice(0,4);
+  if(!list.length)return;
+  document.getElementById('reelsRow').innerHTML=list.map(r=>`
+    <a class="rl-card" href="${esc(r.url)}" target="_blank" rel="noopener"><div class="ph"><img src="${esc(r.cover)}" alt="" loading="lazy"><i aria-hidden="true"></i></div><b>${esc(r.title)}</b><small>${esc(r.summary)}</small></a>`).join('');
+  document.getElementById('reels').hidden=false;
 }).catch(()=>{});
 
 /* ---------- 從作品頁點「我想客製類似的」時，自動帶入作品名稱 ---------- */

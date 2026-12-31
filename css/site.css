@@ -677,3 +677,24 @@ body>section>.wrap,body>footer>.wrap,.panels>.panel{position:relative;z-index:1}
 /* 品牌名改成 Shiuan Handmade 後字比較長：大標與頁尾大字依螢幕寬度縮小，避免超出畫面 */
 .hero-title{font-size:min(clamp(48px,7vw,96px),12.6vw)}
 footer .giant{font-size:clamp(26px,7.2vw,100px)}
+
+/* 教學短影片（首頁編織知識下方、文章列表頁） */
+.rl[hidden]{display:none}
+.wrap.rl{margin-top:clamp(60px,7vw,100px)}
+.rl-page{padding:0 0 110px}
+.rl-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px 24px;flex-wrap:wrap;margin-bottom:28px}
+.rl-head h2,.rl-head h3{font-weight:300;font-size:clamp(20px,2vw,26px);letter-spacing:.14em;color:var(--ink)}
+.rl-head .more{margin:0}
+.rl-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 22px}
+.rl-card{display:block}
+.rl-card .ph{position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:var(--soft);margin-bottom:14px}
+.rl-card img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.rl-card:hover img{transform:scale(1.04)}
+.rl-card .ph i{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92)}
+.rl-card .ph i::before{content:"";position:absolute;left:15px;top:12px;border-left:11px solid var(--blue);border-top:7px solid transparent;border-bottom:7px solid transparent}
+.rl-card b{display:block;font-weight:400;font-size:16px;letter-spacing:.06em;line-height:1.6}
+.rl-card small{display:block;font-size:13px;line-height:1.7;color:var(--muted);margin-top:4px}
+@media (max-width:900px){
+  .rl-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+  .rl-card{flex:0 0 min(58vw,240px);scroll-snap-align:start}
+}

@@ -17,12 +17,13 @@ import html, json, re, pathlib, yaml
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / 'content' / 'articles'
 OUT = ROOT / 'articles'
-IG_URL = 'https://www.instagram.com/shiuan20241117/'
+IG_URL = 'https://www.instagram.com/shiuan_made/'
 
 def inline(t):
     t = html.escape(t, quote=False)
     t = t.replace('&lt;br&gt;', '<br>')
     t = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', t)
+    t = re.sub(r'\[([^\]]+)\]\((https?://[^\s)"]+)\)', r'<a href="\2" target="_blank" rel="noopener">\1</a>', t)
     t = re.sub(r'`(.+?)`', r'<code>\1</code>', t)
     return t
 
@@ -82,8 +83,8 @@ HEAD = '''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{p}css/site.css?v=76">
-<link rel="stylesheet" href="{p}css/article.css">
+<link rel="stylesheet" href="{p}css/site.css?v=77">
+<link rel="stylesheet" href="{p}css/article.css?v=77">
 </head>
 <body>
 <header class="topnav solid" id="topnav">
@@ -107,7 +108,7 @@ FOOT = '''<footer>
     <div class="top">
       <div class="news"><img src="{p}images/brand/badge-color.png" alt="Shiuan Handmade" style="width:130px;margin-bottom:26px"><h3>來織點什麼吧。</h3></div>
       <div><h4>選單</h4><ul><li><a href="{p}index.html">首頁</a></li><li><a href="{p}index.html#custom">客製訂製</a></li><li><a href="{p}works.html">作品</a></li><li><a href="{p}articles.html">編織知識</a></li><li><a href="{p}index.html#courses">課程</a></li></ul></div>
-      <div><h4>聯絡</h4><ul><li><a href="mailto:sharon1062001@gmail.com">sharon1062001@gmail.com</a></li><li><a href="https://www.instagram.com/shiuan20241117/" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="https://www.threads.com/@shiuan20241117" target="_blank" rel="noopener">Threads ↗</a></li></ul></div>
+      <div><h4>聯絡</h4><ul><li><a href="mailto:sharon1062001@gmail.com">sharon1062001@gmail.com</a></li><li><a href="https://www.instagram.com/shiuan_made/" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="https://www.threads.com/@shiuan_made" target="_blank" rel="noopener">Threads ↗</a></li></ul></div>
     </div>
     <div class="giant">Shiuan Handmade</div>
     <div class="bottom"><span>© 2026 Shiuan Handmade · Made with Warmth</span><span>隱私權政策 · 退換貨說明</span></div>
@@ -152,8 +153,20 @@ CARDS = '''<section class="ar-cards">
   <div class="ar-strip">{cards}</div>
 </section>'''
 
+def reels():
+    """已發布的教學短影片（data/reels.json）；沒有 IG 連結的不顯示"""
+    rs = json.loads((ROOT / 'data' / 'reels.json').read_text(encoding='utf-8')).get('reels') or []
+    rs = [r for r in rs if r and r.get('cover') and str(r.get('url') or '').startswith('https://')]
+    e = lambda t: html.escape(str(t or ''))
+    cards = ''.join(f'''<a class="rl-card" href="{e(r['url'])}" target="_blank" rel="noopener"><div class="ph"><img src="{e(r['cover'])}" alt="" loading="lazy"><i aria-hidden="true"></i></div><b>{e(r.get('title'))}</b><small>{e(r.get('summary'))}</small></a>'''
+                    for r in sorted(rs, key=lambda r: str(r.get('date') or ''), reverse=True))
+    return f'''<section class="rl rl-page" id="reels"><div class="rl-head"><h2>教學短影片</h2><a class="more" href="{IG_URL}reels/" target="_blank" rel="noopener">到 Instagram 看更多 ↗</a></div><div class="rl-row">{cards}</div></section>''' if cards else ''
+
 def build():
     arts = load(); OUT.mkdir(exist_ok=True)
+    keep = {f"{a['slug']}.html" for a in arts}
+    for old in OUT.glob('*.html'):          # 改成草稿或刪掉的文章，舊網頁也一起拿掉
+        if old.name not in keep: old.unlink()
     for k, a in enumerate(arts):
         p = '../'; prev = arts[k-1] if k > 0 else None; nxt = arts[k+1] if k+1 < len(arts) else None
         cards = ''.join(f'<a href="{p}{c}" target="_blank" rel="noopener"><img src="{p}{c}" alt="{html.escape(a["title"])} 圖卡 {i+1}" loading="lazy"></a>' for i, c in enumerate(a['cards']))
@@ -184,15 +197,15 @@ def build():
 
     cards = ''.join(f'''<a class="al-card rv in" href="articles/{a['slug']}.html"><div class="ph"><img src="{a['cover']}" alt="{html.escape(a['title'])}" loading="lazy"></div>
       <small>{html.escape(a['category'])} · 閱讀約 {a['read']} 分鐘</small><h3>{html.escape(a['title'])}</h3><p>{inline(a['summary'])}</p></a>''' for a in arts)
-    lst = HEAD.format(title='編織知識', desc='Shiuan Handmade 的鉤針小知識：術語對照、縮寫、織圖與選線。', p='') + f'''
+    lst = HEAD.format(title='編織知識', desc='Shiuan Handmade 的鉤針小知識：術語對照、縮寫、織圖與技巧。', p='') + f'''
 <section class="ar-head" style="padding-bottom:30px">
   <div class="wrap" style="display:block">
     <p class="eyebrow">編織知識 · Crochet Notes</p>
     <h1 class="h-xl" style="margin-top:18px">鉤針小知識。</h1>
-    <p class="ar-lead">把看圖解、選線時常遇到的問題，整理成一篇篇好查的筆記。</p>
+    <p class="ar-lead">把看圖解、動手鉤時常遇到的問題，整理成一篇篇好查的筆記。</p>
   </div>
 </section>
-<main class="wrap"><div class="al-grid">{cards}</div></main>
+<main class="wrap"><div class="al-grid">{cards}</div>{reels()}</main>
 ''' + FOOT.replace('{p}', '')
     (ROOT / 'articles.html').write_text(lst, encoding='utf-8')
 

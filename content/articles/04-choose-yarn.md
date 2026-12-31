@@ -4,6 +4,7 @@ slug: choose-yarn
 category: 線材與工具
 date: 2026-11-20
 order: 4
+draft: true
 read: 5
 summary: 每次買線都在猶豫，結果鉤一鉤才發現不對？這篇整理了選線前要先想的事、線材標籤怎麼看，還有常見線材適合做什麼。
 cards:
